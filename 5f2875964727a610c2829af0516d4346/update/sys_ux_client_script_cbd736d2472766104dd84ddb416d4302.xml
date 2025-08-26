@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Agent guided setup default copy sp">36d73a92472766104dd84ddb416d43b9</macroponent>
+        <name>set step</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const {
+        step,
+        selectedStep
+    } = api.state;
+    let nextStep = '';
+    const {
+        elementId,
+        name,
+        payload
+    } = event;
+    if (name === "MACROPONENT_READY" || name === "MACROPONENT_PROPERTY_CHANGED") {
+        api.setState('detailsPayload', {
+            ...(api.state.detailsPayload || {}),
+            agentId: api.context.props.id,
+            time: Date.now()
+        });
+        api.setState('time', Date.now());
+        nextStep = 'details';
+        //first step at page load and set state
+        api.setState('step', nextStep);
+        api.setState('selectedStep', [
+            [nextStep]
+        ]);
+        setContentTreeIcons(nextStep);
+
+    }
+    var methodData = api.state.callingMethodData;
+    switch (elementId) {
+        case 'get_new_ai_agent_translation_1':
+            var useCaseData = api.data.get_new_ai_agent_translation_1.output;
+            api.setState('contentTree', useCaseData.contentTree);
+            break;
+
+        case 'save_and_continue':
+            const isReadOnlyUser = api.state.isReadOnlyUser;
+            const isScopeMismatch = api.state.agentIsReadOnly.scope;
+            const isProtected = api.state.agentIsReadOnly.policy;   
+            // TODO: Clean up
+            switch (step) {
+                case 'details':
+                case 'tools':
+                    {
+                        if (!isReadOnlyUser && !isScopeMismatch && !isProtected) {
+                            methodData.callThisMethod && methodData.callThisMethod(methodData.payload);
+                        }
+                        else if (methodData.callThisMethod?.name === "saveOverrideTools" && !isReadOnlyUser) {
+                            // only an sn aia admin can set an override property. Applies to any scope.
+                            const roles = api.context.session.user.roles;
+                            if(roles.includes('sn_aia.admin')){
+                                methodData.callThisMethod(methodData.payload);
+                            }
+                        }
+                        break;
+                    }
+                case 'trigger':
+                case 'display':
+                    {
+                        if (!isReadOnlyUser) {
+                            methodData.callThisMethod && methodData.callThisMethod(methodData.payload);
+                        }
+                    }
+            }             
+            if (methodData.isValidationNeeded) {
+                api.setState('clickedStep', 'tools');
+                break;
+            }
+            switch (step) {
+                case 'details':
+                    {
+                        nextStep = 'tools';
+                        setContentTreeIcons(nextStep);
+                        break;
+                    }
+                case 'tools':
+                    {                        
+                        nextStep = 'trigger';
+                        setContentTreeIcons(nextStep);
+                        break;
+                    }
+                case 'trigger':
+                    {                        
+                        nextStep = 'display';
+                        setContentTreeIcons(nextStep);
+                        break;
+                    }
+                case 'display':
+                    {
+                        nextStep = 'display';
+                        setContentTreeIcons(nextStep, true);
+                    }
+            }
+            break;
+        case 'back':
+
+            switch (step) {
+                case 'tools':
+                    {
+                        nextStep = 'details';
+                        break;
+                    }
+                case 'trigger':
+                    {
+                        nextStep = 'tools';
+                        break;
+                    }
+                case 'display':
+                    {
+                        nextStep = 'trigger';
+                        break;
+                    }
+            }
+            if (!!methodData && !!methodData.callThisMethod) {
+                api.setState('clickedStep', nextStep);
+                helpers.modal.open('save_changes');
+            } else
+                setContentTreeIcons(nextStep);
+            break;
+        case 'content_tree':
+            var clickedStep = payload.item.id;
+            if ((!!methodData && !!methodData.callThisMethod) || api.state.disableSaveAndContinue) {
+                api.setState('clickedStep', clickedStep);
+                helpers.modal.open('save_changes');
+            } else
+                setContentTreeIcons(clickedStep);
+            break;
+        case 'save':
+            if (!!methodData && !!methodData.callThisMethod)
+                methodData.callThisMethod(methodData.payload);
+            if (methodData.isValidationNeeded) {
+                helpers.modal.close('save_changes');
+                break;
+            }
+            setContentTreeIcons(api.state.clickedStep);
+            helpers.modal.close('save_changes');
+            break;
+        case 'save_changes':
+        case 'cancel':
+            api.setState('selectedStep', [
+                [api.state.step]
+            ]);
+            break;
+    }
+
+    function setContentTreeIcons(nextStep, exitGuidedSetup = false) {
+        var contentTree = api.state.contentTree;
+        var selectedStepIndex = contentTree.findIndex(node => node.id === nextStep);
+        switch (selectedStepIndex) {
+            case 0:
+                contentTree[0].statuses[0].icon = "circle-semi-check-outline";
+                contentTree[1].statuses[0].icon = "circle-outline";
+                contentTree[2].statuses[0].icon = "circle-outline";
+                contentTree[3].statuses[0].icon = "circle-outline";
+                api.setState('detailsPayload', {
+                    ...(api.state.detailsPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+            case 1:
+                contentTree[0].statuses[0].icon = "circle-check-fill";
+                contentTree[1].statuses[0].icon = "circle-semi-check-outline";
+                contentTree[2].statuses[0].icon = "circle-outline";
+                contentTree[3].statuses[0].icon = "circle-outline";
+                api.setState('toolsPayload', {
+                    ...(api.state.toolsPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+            case 2:
+                contentTree[0].statuses[0].icon = "circle-check-fill";
+                contentTree[1].statuses[0].icon = "circle-check-fill";
+                contentTree[2].statuses[0].icon = "circle-semi-check-outline";
+                contentTree[3].statuses[0].icon = "circle-outline";
+                api.setState('triggerPayload', {
+                    ...(api.state.triggerPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+            case 3:
+                contentTree[0].statuses[0].icon = "circle-check-fill";
+                contentTree[1].statuses[0].icon = "circle-check-fill";
+                contentTree[2].statuses[0].icon = "circle-check-fill";
+                contentTree[3].statuses[0].icon = "circle-semi-check-outline";
+                api.setState('displayPayload', {
+                    ...(api.state.displayPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+        }
+        api.setState('contentTree', [...contentTree]);
+        if (elementId === 'content_tree')
+            api.setState('callingMethodData', {});
+
+        // setting step state
+        api.setState('step', nextStep);
+        api.setState('selectedStep', [
+            [nextStep]
+        ]);
+
+        if (nextStep === 'display' && exitGuidedSetup) {
+            api.emit('NAV_ITEM_SELECTED', {
+                route: 'playground', 
+                params: {
+                    agentId: api.state.detailsPayload.agentId
+                }
+            });
+        }
+
+        api.setState('callingMethodData', {});
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 09:39:23</sys_created_on>
+        <sys_id>cbd736d2472766104dd84ddb416d4302</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>set step</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_update_name>sys_ux_client_script_cbd736d2472766104dd84ddb416d4302</sys_update_name>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 09:39:23</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

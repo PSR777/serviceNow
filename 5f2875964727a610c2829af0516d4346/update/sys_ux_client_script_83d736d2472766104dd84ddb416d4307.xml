@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Agent guided setup default copy sp">36d73a92472766104dd84ddb416d43b9</macroponent>
+        <name>Event handler</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const {
+        eventName,
+        eventPayload
+    } = event.payload;
+    if (event.elementId === 'exit') {
+        api.emit('NAV_ITEM_SELECTED', {
+            route: 'overview',
+            params: {
+                t: Date.now()
+            }
+        });
+    } else {
+        switch (eventName) {
+            case "AGENT_NAME":
+                api.setState('name', eventPayload.name);
+                break;
+            case "SAVE_DATA":
+                var methodData = {
+                    callThisMethod: eventPayload.callThisMethod,
+                    payload: eventPayload.payload,
+                    isValidationNeeded: eventPayload.isValidationNeeded
+                };
+                if (eventPayload.executeImmediately) {
+                    eventPayload.callThisMethod(eventPayload.payload);
+                    setContentTreeIcons(api.state.clickedStep);
+                } else {
+                    api.setState('callingMethodData', methodData);
+                }
+                break;
+            case 'DISABLE_SAVE':
+                api.setState('disableSaveAndContinue', eventPayload.value);
+                break;
+            case 'SET_READONLY':
+                api.setState('agentIsReadOnly', eventPayload);
+                break;
+        }
+    }
+
+    //this method is duplicated to handle the validation process for agent details step. This has to be moved to client script include for eliminating code duplication.
+    function setContentTreeIcons(nextStep, exitGuidedSetup = false) {
+        var contentTree = api.state.contentTree;
+        var selectedStepIndex = contentTree.findIndex(node => node.id === nextStep);
+        switch (selectedStepIndex) {
+            case 0:
+                contentTree[0].statuses[0].icon = "circle-semi-check-outline";
+                contentTree[1].statuses[0].icon = "circle-outline";
+                contentTree[2].statuses[0].icon = "circle-outline";
+                contentTree[3].statuses[0].icon = "circle-outline";
+                api.setState('detailsPayload', {
+                    ...(api.state.detailsPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+            case 1:
+                contentTree[0].statuses[0].icon = "circle-check-fill";
+                contentTree[1].statuses[0].icon = "circle-semi-check-outline";
+                contentTree[2].statuses[0].icon = "circle-outline";
+                contentTree[3].statuses[0].icon = "circle-outline";
+                api.setState('toolsPayload', {
+                    ...(api.state.toolsPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+            case 2:
+                contentTree[0].statuses[0].icon = "circle-check-fill";
+                contentTree[1].statuses[0].icon = "circle-check-fill";
+                contentTree[2].statuses[0].icon = "circle-semi-check-outline";
+                contentTree[3].statuses[0].icon = "circle-outline";
+                api.setState('triggerPayload', {
+                    ...(api.state.triggerPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+            case 3:
+                contentTree[0].statuses[0].icon = "circle-check-fill";
+                contentTree[1].statuses[0].icon = "circle-check-fill";
+                contentTree[2].statuses[0].icon = "circle-check-fill";
+                contentTree[3].statuses[0].icon = "circle-semi-check-outline";
+                api.setState('displayPayload', {
+                    ...(api.state.displayPayload || {}),
+                    agentId: api.context.props.id,
+                    time: Date.now()
+                });
+                break;
+        }
+        api.setState('contentTree', [...contentTree]);
+        // setting step state
+        api.setState('step', nextStep);
+        api.setState('selectedStep', [
+            [nextStep]
+        ]);
+        api.setState('callingMethodData', {});
+    }
+
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 09:39:23</sys_created_on>
+        <sys_id>83d736d2472766104dd84ddb416d4307</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Event handler</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_update_name>sys_ux_client_script_83d736d2472766104dd84ddb416d4307</sys_update_name>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 09:39:23</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>
