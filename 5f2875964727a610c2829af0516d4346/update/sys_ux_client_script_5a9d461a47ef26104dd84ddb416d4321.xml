@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="default">f01c7dde4727a610c2829af0516d43ab</macroponent>
+        <name>rich_text_1/now_default/html</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+	return `<div class="sn-bar-container">
+  <div class="sn-bar-labels">
+    <span>Start</span>
+    <span style="left:50%; transform:translateX(-50%); position: absolute;">50% Done</span>
+    <span style="right:0; position: absolute;">Go-Live Ready</span>
+  </div>
+  <div class="sn-progress-row">
+    <div class="sn-bar">
+      <span class="sn-dot sn-dot-start"></span>
+      <span class="sn-dot sn-dot-end"></span>
+      <span class="sn-mark sn-mark-mid"></span>
+    </div>
+  </div>
+  <div class="sn-bar-milestones">
+    <span>
+      <span class="sn-milestone-dot sn-blockers"></span> Blockers Fixed
+    </span>
+    <span>
+      <span class="sn-milestone-dot sn-shouldfix"></span> Should Fix Done
+    </span>
+    <span>
+      <span class="sn-milestone-dot sn-nicetohave"></span> Nice-to-Have Done
+    </span>
+  </div>
+</div>
+
+
+
+<style>
+.sn-bar-container {
+  width: 95%;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: transparent;
+}
+
+.sn-bar-labels {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  margin-bottom: 0px;
+  font-size: 18px;
+  color: #222;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.sn-progress-row {
+  width: 100%;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.sn-bar {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(to right, #214d58 45%, #7fc0c7 75%, #e6ebed 100%);
+  border-radius: 8px;
+  margin: 0;
+}
+
+.sn-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: #7fc0c7;
+  border-radius: 50%;
+  border: 4px solid #e6ebed;
+}
+
+.sn-dot-start {
+  left: -12px;
+  background: #214d58;
+  border-color: #214d58;
+}
+.sn-dot-end {
+  right: -12px;
+  background: #e6ebed;
+  border-color: #e6ebed;
+}
+.sn-mark.sn-mark-mid {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #333;
+  transform: translateX(-1px);
+}
+
+/* Milestone row below bar */
+.sn-bar-milestones {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-size: 17px;
+  color: #214d58;
+  font-weight: 500;
+}
+
+.sn-milestone-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+
+.sn-blockers {
+  background: #214d58;
+  border: 3px solid #214d58;
+}
+.sn-shouldfix {
+  background: #7fc0c7;
+  border: 3px solid #7fc0c7;
+}
+.sn-nicetohave {
+  background: #e6ebed;
+  border: 3px solid #e6ebed;
+}
+
+
+</style>
+`
+;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 06:53:48</sys_created_on>
+        <sys_id>5a9d461a47ef26104dd84ddb416d4321</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>rich_text_1/now_default/html</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_update_name>sys_ux_client_script_5a9d461a47ef26104dd84ddb416d4321</sys_update_name>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 07:17:33</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

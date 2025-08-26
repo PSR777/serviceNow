@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="default">f01c7dde4727a610c2829af0516d43ab</macroponent>
+        <name>change phase dev html script</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({ api, event }) {
+    
+
+    let html = api.state.phases_html_body;   // stored HTML string
+    let currentPhase = Number(api.state.current_phase);  
+
+    // ✅ Step 1: Adjust phase based on button clicked
+    if (event.elementId === "button_1") {        // Next
+        currentPhase++;
+    } else if (event.elementId === "button_2") { // Previous
+        if (currentPhase != 1){
+            currentPhase = currentPhase - 1;
+        }
+        
+    }
+
+    
+    api.setState("current_phase", currentPhase);
+
+    
+    let counter = 0;
+    let updatedHtml = html.replace(/class="sn-chevron-phase(.*?)"/g, (match, rest) => {
+        counter++;
+        let classes = `sn-chevron-phase${rest}`.split(/\s+/);
+
+        // Always ensure base class
+        if (!classes.includes("sn-chevron-phase")) {
+            classes.unshift("sn-chevron-phase");
+        }
+
+        
+        classes = classes.filter(c => c !== "complete" && c !== "active");
+
+        if (counter < currentPhase) {
+            classes.push("complete");
+        } else if (counter === currentPhase) {
+            classes.push("active"); 
+        }
+
+        return `class="${classes.join(" ")}"`;
+    });
+
+    
+
+    
+    api.setState("phases_html_body", updatedHtml);
+}
+]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 10:08:08</sys_created_on>
+        <sys_id>5faafe1a472766104dd84ddb416d43d0</sys_id>
+        <sys_mod_count>49</sys_mod_count>
+        <sys_name>change phase dev html script</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_update_name>sys_ux_client_script_5faafe1a472766104dd84ddb416d43d0</sys_update_name>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 14:24:35</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

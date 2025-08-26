@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="default">f01c7dde4727a610c2829af0516d43ab</macroponent>
+        <name>rich_text_2/now_default/html</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {TransformApiHelpers} params.helpers
+ */
+function evaluateProperty({
+    api,
+    helpers
+}) {
+    return `<div class="sn-chevron-bar">   <div class="sn-chevron-phase complete">          <span class="sn-chevron-label">Phase A</span>   </div>   <div class="sn-chevron-phase complete">          <span class="sn-chevron-label">Phase B</span>   </div>   <div class="sn-chevron-phase">         <span class="sn-chevron-label">Phase C</span>   </div>   <div class="sn-chevron-phase">          <span class="sn-chevron-label">Phase D</span>   </div>   <div class="sn-chevron-phase">          <span class="sn-chevron-label">Phase E</span>   </div>   <div class="sn-chevron-phase">          <span class="sn-chevron-label">Phase F</span>   </div>   <div class="sn-chevron-phase">     <span class="sn-chevron-label">100%</span>   </div> </div> <style>  .sn-chevron-bar {   display: flex;   align-items: center;   justify-content: space-between; /* evenly spread items */   width: 100%;                   /* full container */   max-width: 100%;               /* ensures no unwanted limiting */   background: transparent;   padding: 8px 0;   font-family: 'Segoe UI', Arial, sans-serif;   gap: 0;                        /* gap not needed with space-between */ }  .sn-chevron-phase {   position: relative;   background: transparent;   border: 2px solid #bbb;   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);   min-width: 120px;   height: 46px;   display: flex;   align-items: center;   justify-content: left;      font-size: 18px;   color: #fff; }     .sn-chevron-phase:not(.complete) {   background: rgba(0,0,0,0.65);   border-color: #e6e6e6; }  .sn-chevron-phase.complete {   background: #3e5d2e;   border-color: #72d36a;   color: #72d36a;   font-weight: bold;   justify-content: center; }  .sn-chevron-phase.active {   background: rgba(150,255,140,0.15);   border-color: #72d36a; }   .sn-chevron-phase.active .sn-chevron-num {   background: #72d36a;   color: #182e16;   border-color: #72d36a; }  .sn-chevron-label {   margin-left: 34px;   font-size: 18px;   color: #ccc; } .sn-chevron-phase.active .sn-chevron-label {   color: #72d36a; } .sn-chevron-phase.complete .sn-chevron-label {   margin-left: 0;   font-size: 20px;   color: #fff; } </style>`;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 10:08:08</sys_created_on>
+        <sys_id>9faafe1a472766104dd84ddb416d43d0</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>rich_text_2/now_default/html</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_update_name>sys_ux_client_script_9faafe1a472766104dd84ddb416d43d0</sys_update_name>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 12:47:26</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Remediation">5f2875964727a610c2829af0516d4346</application>
+        <file_path/>
+        <instance_id>0048df7f1bc1ce9c168f4089bd4bcb4b</instance_id>
+        <instance_name>work4flowdemo01</instance_name>
+        <name>sys_ux_client_script_9faafe1a472766104dd84ddb416d43d0</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="default"&gt;f01c7dde4727a610c2829af0516d43ab&lt;/macroponent&gt;&lt;name&gt;rich_text_2/now_default/html&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {TransformApiHelpers} params.helpers
+ */
+function evaluateProperty({
+    api,
+    helpers
+}) {
+    return `&lt;div class="sn-chevron-bar"&gt;   &lt;div class="sn-chevron-phase complete"&gt;          &lt;span class="sn-chevron-label"&gt;Phase A&lt;/span&gt;   &lt;/div&gt;   &lt;div class="sn-chevron-phase complete"&gt;          &lt;span class="sn-chevron-label"&gt;Phase B&lt;/span&gt;   &lt;/div&gt;   &lt;div class="sn-chevron-phase"&gt;         &lt;span class="sn-chevron-label"&gt;Phase C&lt;/span&gt;   &lt;/div&gt;   &lt;div class="sn-chevron-phase"&gt;          &lt;span class="sn-chevron-label"&gt;Phase D&lt;/span&gt;   &lt;/div&gt;   &lt;div class="sn-chevron-phase"&gt;          &lt;span class="sn-chevron-label"&gt;Phase E&lt;/span&gt;   &lt;/div&gt;   &lt;div class="sn-chevron-phase"&gt;          &lt;span class="sn-chevron-label"&gt;Phase F&lt;/span&gt;   &lt;/div&gt;   &lt;div class="sn-chevron-phase"&gt;     &lt;span class="sn-chevron-label"&gt;100%&lt;/span&gt;   &lt;/div&gt; &lt;/div&gt; &lt;style&gt;  .sn-chevron-bar {   display: flex;   align-items: center;   justify-content: space-between; /* evenly spread items */   width: 100%;                   /* full container */   max-width: 100%;               /* ensures no unwanted limiting */   background: transparent;   padding: 8px 0;   font-family: 'Segoe UI', Arial, sans-serif;   gap: 0;                        /* gap not needed with space-between */ }  .sn-chevron-phase {   position: relative;   background: transparent;   border: 2px solid #bbb;   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);   min-width: 120px;   height: 46px;   display: flex;   align-items: center;   justify-content: left;      font-size: 18px;   color: #fff; }     .sn-chevron-phase:not(.complete) {   background: rgba(0,0,0,0.65);   border-color: #e6e6e6; }  .sn-chevron-phase.complete {   background: #3e5d2e;   border-color: #72d36a;   color: #72d36a;   font-weight: bold;   justify-content: center; }  .sn-chevron-phase.active {   background: rgba(150,255,140,0.15);   border-color: #72d36a; }   .sn-chevron-phase.active .sn-chevron-num {   background: #72d36a;   color: #182e16;   border-color: #72d36a; }  .sn-chevron-label {   margin-left: 34px;   font-size: 18px;   color: #ccc; } .sn-chevron-phase.active .sn-chevron-label {   color: #72d36a; } .sn-chevron-phase.complete .sn-chevron-label {   margin-left: 0;   font-size: 20px;   color: #fff; } &lt;/style&gt;`;
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;sairam.padala&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-08-26 10:08:08&lt;/sys_created_on&gt;&lt;sys_id&gt;9faafe1a472766104dd84ddb416d43d0&lt;/sys_id&gt;&lt;sys_mod_count&gt;5&lt;/sys_mod_count&gt;&lt;sys_name&gt;rich_text_2/now_default/html&lt;/sys_name&gt;&lt;sys_package display_value="Remediation" source="x_w4f_ai_eval_fix"&gt;5f2875964727a610c2829af0516d4346&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Remediation"&gt;5f2875964727a610c2829af0516d4346&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_9faafe1a472766104dd84ddb416d43d0&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;sairam.padala&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-08-26 12:47:26&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;transform&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1705675190</payload_hash>
+        <record_name>rich_text_2/now_default/html</record_name>
+        <reverted_from/>
+        <source>532875964727a610c2829af0516d434b</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 12:47:26</sys_created_on>
+        <sys_id>79e2efd64723e610c2829af0516d433c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>198e66b467a0000001</sys_recorded_at>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 12:47:26</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>bde2efd62e23e61083687799b1dbb43b</update_guid>
+        <update_guid_history>bde2efd62e23e61083687799b1dbb43b:1705675190,4f40a7d20623e610d5935393d8cdb59e:1076198651,987eba522767661094f694f14f195532:-991073033</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 12:56:42</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>090c673a8e3847e9808a4cef6d422b19</sys_id>
+        <sys_metadata>9faafe1a472766104dd84ddb416d43d0</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>rich_text_2/now_default/html</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_scope_delete display_value="">042aabe1b2b4443ba7e04ee3e393fd41</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_9faafe1a472766104dd84ddb416d43d0</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_9faafe1a472766104dd84ddb416d43d0">79e2efd64723e610c2829af0516d433c</sys_update_version>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 12:56:42</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

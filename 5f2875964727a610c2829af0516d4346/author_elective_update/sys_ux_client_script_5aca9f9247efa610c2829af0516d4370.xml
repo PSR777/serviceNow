@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="default">f01c7dde4727a610c2829af0516d43ab</macroponent>
+        <name>rich_text_6/now_default/html</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+  const { label, status } = api.data;
+  console.log(JSON.stringify(api));
+
+  return `
+    <div class="sn-chevron-phase ${'saora'}">
+      <span class="sn-chevron-label">${'label'}</span>
+    </div>
+  `;
+}
+]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 12:16:39</sys_created_on>
+        <sys_id>5aca9f9247efa610c2829af0516d4370</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>rich_text_6/now_default/html</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_update_name>sys_ux_client_script_5aca9f9247efa610c2829af0516d4370</sys_update_name>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 12:17:36</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Remediation">5f2875964727a610c2829af0516d4346</application>
+        <file_path/>
+        <instance_id>0048df7f1bc1ce9c168f4089bd4bcb4b</instance_id>
+        <instance_name>work4flowdemo01</instance_name>
+        <name>sys_ux_client_script_5aca9f9247efa610c2829af0516d4370</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="default"&gt;f01c7dde4727a610c2829af0516d43ab&lt;/macroponent&gt;&lt;name&gt;rich_text_6/now_default/html&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+  const { label, status } = api.data;
+  console.log(JSON.stringify(api));
+
+  return `
+    &lt;div class="sn-chevron-phase ${'saora'}"&gt;
+      &lt;span class="sn-chevron-label"&gt;${'label'}&lt;/span&gt;
+    &lt;/div&gt;
+  `;
+}
+]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;sairam.padala&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-08-26 12:16:39&lt;/sys_created_on&gt;&lt;sys_id&gt;5aca9f9247efa610c2829af0516d4370&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;rich_text_6/now_default/html&lt;/sys_name&gt;&lt;sys_package display_value="Remediation" source="x_w4f_ai_eval_fix"&gt;5f2875964727a610c2829af0516d4346&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Remediation"&gt;5f2875964727a610c2829af0516d4346&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_5aca9f9247efa610c2829af0516d4370&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;sairam.padala&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-08-26 12:17:36&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;transform&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>853608718</payload_hash>
+        <record_name>rich_text_6/now_default/html</record_name>
+        <reverted_from/>
+        <source>532875964727a610c2829af0516d434b</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 12:17:36</sys_created_on>
+        <sys_id>fc1c931e47efa610c2829af0516d43af</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>198e64ff4f00000001</sys_recorded_at>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 12:17:36</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>341c931e67efa610efa6e1c4062106af</update_guid>
+        <update_guid_history>341c931e67efa610efa6e1c4062106af:853608718,03dbdbda01efa6109ee5f099b692fbf4:-482245384</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>sairam.padala</sys_created_by>
+        <sys_created_on>2025-08-26 12:37:39</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>0038743b4f0d42688003268020e97310</sys_id>
+        <sys_metadata>5aca9f9247efa610c2829af0516d4370</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>rich_text_6/now_default/html</sys_name>
+        <sys_package display_value="Remediation" source="x_w4f_ai_eval_fix">5f2875964727a610c2829af0516d4346</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Remediation">5f2875964727a610c2829af0516d4346</sys_scope>
+        <sys_scope_delete display_value="">042aabe1b2b4443ba7e04ee3e393fd41</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_5aca9f9247efa610c2829af0516d4370</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_5aca9f9247efa610c2829af0516d4370">fc1c931e47efa610c2829af0516d43af</sys_update_version>
+        <sys_updated_by>sairam.padala</sys_updated_by>
+        <sys_updated_on>2025-08-26 12:37:39</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
